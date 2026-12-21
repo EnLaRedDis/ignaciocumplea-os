@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ignacio - 6 Años</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+
+    <!-- BOTÓN FLOTANTE DE MÚSICA -->
+    <button id="btnMusica" class="boton-musica" onclick="toggleMusica()" aria-label="Controlar música">🔇</button>
+
+    <!-- ARCHIVO DE AUDIO (Cambiá "audio/cancion.mp3" por la ruta real de tu archivo) -->
+    <audio id="musicaFondo" loop preload="auto">
+        <source src="img/audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PANTALLA 1: PORTADA -->
+    <main class="pantalla">
+        <img src="img/tarjeta.jpg" alt="Fondo" class="fondo">
+
+        <a href="#detalles" class="boton-river" id="btnEntrar">
+            <span>ENTRAR</span>
+            <img src="img/RIV_escudo.png" alt="Escudo River">
+        </a>
+    </main>
+
+    <!-- SECCIÓN DE DETALLES -->
+    <section class="seccion-detalles" id="detalles">
+      
+        <!-- PANTALLA 2: PRIMER BLOQUE -->
+        <div class="bloque-pantalla">
+            <h2 class="titulo-seccion">TE ESPERO PARA FESTEJAR !!</h2>
+            <div class="fila-info">
+                <div class="carrusel-izquierda">
+                    <img src="img/nachomunum.jpg" alt="foto 1" class="foto-animada foto-1">
+                    <img src="img/nacho2.jpeg" alt="foto 2" class="foto-animada foto-2">
+                    <img src="img/nacho1.jpeg" alt="foto 3" class="foto-animada foto-3">
+                </div>
+               
+                <div class="texto-derecha">
+                    <p><strong>¡ Se acerca el dia mas especial <br> y estas invitado a celebralo conmigo!</strong> </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: SEGUNDO BLOQUE (APARECE AL SCROLLEAR) -->
+        <div class="bloque-pantalla">
+            <h2 class="titulo-seccion">¡VENÍ A JUGAR!</h2>
+            <div class="fila-info">
+                <div class="carrusel-izquierda">
+                    <img src="img/sintetica1.jpg" alt="foto 1" class="foto-animada foto-1">
+                    <img src="img/sintetica2.jpg" alt="foto 2" class="foto-animada foto-2">
+                    <img src="img/monumental2.jpg" alt="foto 3" class="foto-animada foto-3">
+                </div>
+                <div class="texto-derecha">
+                    <p><strong>DIRECCIÓN:</strong> Cancha Sintética Barrio San José</p>
+                    <p><strong>HORARIO:</strong> 19:00 a 22:00 hs</p>
+                    <p><strong>TRAER:</strong> Ropa cómoda</p>
+
+                    <div class="botones-accion">
+                        <!-- BOTÓN DE GOOGLE MAPS -->
+                        <a href="https://google.com" target="_blank" class="btn-tarjeta btn-maps">
+                            📍 CÓMO LLEGAR
+                        </a>
+
+                        <!-- BOTÓN DE WHATSAPP  -->
+                        <a href="https://wa.me/5493888406791" target="_blank" class="btn-tarjeta btn-wsp">
+                            💬 CONFIRMAR ASISTENCIA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SCRIPT DE AUDIO -->
+    <script>
+        const audio = document.getElementById("musicaFondo");
+        const btnMusica = document.getElementById("btnMusica");
+        const btnEntrar = document.getElementById("btnEntrar");
+        let sonando = false;
+        audio.volume = 0.4;
+
+        function encenderMusica() {
+            if (!sonando) {
+                audio.play().then(() => {
+                    sonando = true;
+                    btnMusica.textContent = "🔊";
+                }).catch(() => {});
+            }
+        }
+
+        // 1. Intenta iniciar apenas abre la tarjeta (si el navegador lo permite)
+        window.addEventListener("load", encenderMusica);
+
+        // 2. Arranca seguro al tocar el botón "ENTRAR"
+        btnEntrar.addEventListener("click", encenderMusica);
+
+        // 3. O al tocar cualquier parte de la pantalla por primera vez
+        document.body.addEventListener("touchstart", encenderMusica, { once: true });
+        document.body.addEventListener("click", encenderMusica, { once: true });
+
+        // Botón para mutear/activar manualmente
+        function toggleMusica() {
+            if (sonando) {
+                audio.pause();
+                sonando = false;
+                btnMusica.textContent = "🔇";
+            } else {
+                audio.play();
+                sonando = true;
+                btnMusica.textContent = "🔊";
+            }
+        }
+    </script>
+
+</body>
+</html>

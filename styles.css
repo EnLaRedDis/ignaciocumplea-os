@@ -1,0 +1,270 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: url('img/fondo-pc.jpg') no-repeat center center / cover fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* --- PRIMERA PARTE (PORTADA) --- */
+.pantalla {
+    position: relative;
+    height: 100dvh;
+    width: fit-content;
+    flex-shrink: 0;
+}
+
+.fondo {
+    height: 100dvh;
+    width: auto;
+    max-width: 100vw;
+    display: block;
+}
+
+.boton-river {
+    position: absolute;
+    bottom: 18%;
+    right: 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.boton-river span {
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.boton-river img {
+    width: 85px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+}
+
+.boton-river:hover,
+.boton-river:active {
+    transform: scale(1.08);
+}
+
+/* --- SEGUNDA PARTE (DETALLES - ANCHO COMPLETO EN PC Y CELULAR) --- */
+.seccion-detalles {
+    width: 100%;
+    background: url('img/fondo.jpg') no-repeat center center / cover fixed;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cada bloque ocupa el 100% de la pantalla y centra el contenido */
+.bloque-pantalla {
+    width: 100%;
+    max-width: 1100px;
+    padding: 50px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.titulo-seccion {
+    font-size: 34px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 35px;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
+}
+
+.fila-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    width: 100%;
+}
+
+/* --- CARRUSEL DE 3 IMÁGENES (AGRANDADO) --- */
+.carrusel-izquierda {
+    position: relative;
+    width: 440px;
+    max-height: 70dvh;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    flex-shrink: 0;
+}
+
+.foto-animada {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: cambiarFoto 9s infinite;
+}
+
+.foto-1 { animation-delay: 0s; }
+.foto-2 { animation-delay: 3s; }
+.foto-3 { animation-delay: 6s; }
+
+@keyframes cambiarFoto {
+    0% { opacity: 0; }
+    5%, 30% { opacity: 1; }
+    35%, 100% { opacity: 0; }
+}
+
+.texto-derecha {
+    flex: 1;
+    max-width: 420px;
+    font-size: 24px;
+    line-height: 1.8;
+    text-align: left;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+/* --- BOTONES DE ACCIÓN (MAPS Y WHATSAPP) --- */
+.botones-accion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 22px;
+    width: 100%;
+    max-width: 320px;
+}
+
+.btn-tarjeta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s, filter 0.2s;
+}
+
+/* Estilo River (Blanco con borde y letras rojas) */
+.btn-maps {
+    background-color: #ffffff;
+    color: #d5001c;
+    border: 2px solid #d5001c;
+}
+
+/* Estilo Confirmar (Rojo River intenso con letras blancas) */
+.btn-wsp {
+    background-color: #d5001c;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.btn-tarjeta:hover,
+.btn-tarjeta:active {
+    transform: scale(1.04);
+    filter: brightness(1.08);
+}
+
+/* --- BOTÓN FLOTANTE DE MÚSICA --- */
+.boton-musica {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 9999;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background-color: #d5001c;
+    color: #ffffff;
+    font-size: 19px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s;
+}
+
+.boton-musica:hover,
+.boton-musica:active {
+    transform: scale(1.08);
+}
+
+/* --- AJUSTE PARA CELULARES --- */
+@media (max-width: 768px) {
+    .pantalla {
+        width: 100vw;
+        height: 100dvh;
+    }
+
+    .fondo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    .bloque-pantalla {
+        padding: 25px 15px;
+    }
+
+    .titulo-seccion {
+        font-size: 26px;
+        margin-bottom: 18px;
+    }
+
+    .fila-info {
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .carrusel-izquierda {
+        width: 92%;
+        max-width: 390px;
+        max-height: 55dvh;
+        aspect-ratio: 4 / 5;
+    }
+
+    .texto-derecha {
+        width: 92%;
+        text-align: center;
+        font-size: 20px;
+        line-height: 1.6;
+    }
+
+    .botones-accion {
+        margin: 20px auto 0 auto;
+    }
+
+    .boton-musica {
+        top: 14px;
+        right: 14px;
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
+    }
+}
